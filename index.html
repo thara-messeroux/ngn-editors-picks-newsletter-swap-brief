@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEWS-413 brief, Editor's Picks and newsletter swap</title>
+<meta name="description" content="A/B test brief for NEWS-413 on Northeastern Global News: swapping the order of the Editor's Picks block and the in-article newsletter sign-up form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap">
+<style>
+:root{
+  --bg:#faf9f7; --raised:#fff; --fg:#14120e; --mid:#4a463f; --soft:#6b6760;
+  --line:#e6e3dc; --hair:#f0ede7; --a:#c41526;
+  --serif:Newsreader,Georgia,serif; --sans:"Instrument Sans",-apple-system,system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(20,18,14,.04),0 8px 28px -12px rgba(20,18,14,.10);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e0d0c; --raised:#171614; --fg:#f4f2ec; --mid:#b0aba1; --soft:#9b958b;
+  --line:#2a2825; --hair:#201e1c; --a:#ff8089;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:860px;margin:0 auto;padding:0 28px}
+
+.hero{padding:116px 0 64px}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-.022em;margin:0 0 24px;max-width:17ch;text-wrap:balance}
+h1 em{font-style:normal;color:var(--a)}
+.lede{font-size:19px;line-height:1.62;color:var(--mid);margin:0;max-width:56ch}
+
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:56px 0 0}
+.meta div{background:var(--bg);padding:19px 21px}
+.meta dt{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);margin:0 0 7px;font-weight:500}
+.meta dd{margin:0;font-size:14.5px;line-height:1.5}
+.meta a{color:var(--a);text-decoration:none;border-bottom:1px solid var(--line)}
+
+section{padding:56px 0;border-top:1px solid var(--hair)}
+h2{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.014em;margin:0 0 6px}
+.kicker{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);font-weight:500;margin:0 0 14px}
+p{margin:0 0 15px;max-width:62ch}
+p:last-child{margin-bottom:0}
+.big{font-size:19px;color:var(--fg);line-height:1.55;max-width:54ch}
+strong{font-weight:600}
+em.hl{font-style:normal;color:var(--a);font-weight:500}
+
+table{width:100%;border-collapse:collapse;margin:22px 0 0;font-size:14.5px}
+th{text-align:left;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);font-weight:500;padding:0 14px 10px 0;border-bottom:1px solid var(--line)}
+td{padding:13px 14px 13px 0;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--mid)}
+td:first-child{color:var(--fg)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+ol,ul{margin:16px 0 0;padding-left:20px;max-width:62ch}
+li{margin:0 0 10px;color:var(--mid)}
+li strong{color:var(--fg)}
+
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:24px 0 0}
+.stat div{background:var(--bg);padding:20px 22px}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;letter-spacing:-.02em;margin:0 0 8px}
+.stat span{font-size:13px;color:var(--soft);line-height:1.45;display:block}
+
+.flag{border:1px solid var(--line);border-left:2px solid var(--a);border-radius:0 12px 12px 0;padding:18px 22px;margin:24px 0 0;background:var(--raised);box-shadow:var(--shadow)}
+.flag p{margin:0;font-size:15px;color:var(--mid)}
+.flag p+p{margin-top:10px}
+
+footer{padding:56px 0 110px;border-top:1px solid var(--hair);font-size:14px;color:var(--soft);line-height:1.75}
+footer a{color:var(--mid);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{color:var(--a);border-color:var(--a)}
+footer p{margin:0 0 8px}
+
+a{color:var(--a)}
+
+@media (max-width:700px){
+  .hero{padding:68px 0 44px}
+  .meta{margin-top:40px}
+  section{padding:44px 0}
+  h1{font-size:34px}
+  .lede,.big{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Does the newsletter sign-up do better <em>higher up</em> the story?</h1>
+  <p class="lede">On almost every Northeastern Global News story, Editor&rsquo;s Picks sits above the in-article newsletter sign-up. This test puts the sign-up first on half of them and counts who signs up.</p>
+  <dl class="meta">
+    <div><dt>Ticket</dt><dd>NEWS-413</dd></div>
+    <div><dt>Status</dt><dd>Design approved, brief in review</dd></div>
+    <div><dt>Owner</dt><dd>Thara Messeroux</dd></div>
+    <div><dt>Design</dt><dd><a href="https://thara-messeroux.github.io/ngn-editors-picks-newsletter-swap/">See the two arms</a></dd></div>
+  </dl>
+</header>
+
+<main>
+
+<section>
+  <p class="kicker">The question</p>
+  <h2>What we are asking</h2>
+  <p class="big">If the newsletter sign-up appears before Editor&rsquo;s Picks instead of after it, do more readers sign up?</p>
+  <p><strong>The decision.</strong> If sign-ups rise by a fifth or more, the sign-up block moves above Editor&rsquo;s Picks on every story. If they do not, the order stays as it is and we stop asking.</p>
+  <p><strong>What it will not answer.</strong> It cannot tell us whether the sign-up form itself is good, only whether its position matters. It also cannot tell us whether moving it costs us clicks on Editor&rsquo;s Picks beyond what the guardrail below catches.</p>
+</section>
+
+<section>
+  <p class="kicker">What we already know</p>
+  <h2>There is a normal order, and it is Editor&rsquo;s Picks first</h2>
+  <p>Before writing this, I read 24 live stories linked from the Northeastern Global News homepage and recorded which of the two blocks appears higher on the page.</p>
+  <div class="stat">
+    <div><b>19</b><span>Editor&rsquo;s Picks first</span></div>
+    <div><b>4</b><span>Sign-up first</span></div>
+    <div><b>1</b><span>Editor&rsquo;s Picks only</span></div>
+  </div>
+  <p style="margin-top:22px">All four sign-up-first stories are commencement pieces, where the story body is longer and the sign-up lands earlier by accident of length rather than by choice. So the order is not something editors set today. It falls out of where the blocks happen to sit.</p>
+  <div class="flag">
+    <p><strong>This matters for the test.</strong> Because a handful of stories already show the sign-up first, the control arm is not a clean &ldquo;before&rdquo; across the whole site. The fix is simple: the activity enrolls a story only when Editor&rsquo;s Picks renders above the sign-up at page load, so both arms start from the same order.</p>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">Hypothesis</p>
+  <h2>Why we think position moves the number</h2>
+  <p class="big">Because the sign-up form sits below a block of recommended stories, and a reader who clicks a recommendation never reaches it, we believe putting the sign-up first will raise newsletter sign-ups among readers who finish the story.</p>
+  <p>We will know this is true when completed sign-ups show a <em class="hl">20% relative lift</em> at 95% confidence, once the sample below is reached.</p>
+</section>
+
+<section>
+  <p class="kicker">The two arms</p>
+  <h2>What each reader sees</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>#</th><th>Name</th><th>What the reader sees</th><th>Offer</th></tr>
+    <tr><td class="num">0</td><td>Picks first</td><td>Exactly what renders today: Editor&rsquo;s Picks, then the newsletter sign-up.</td><td>none</td></tr>
+    <tr><td class="num">1</td><td>Sign-up first</td><td>The newsletter sign-up, then Editor&rsquo;s Picks. Nothing else on the page changes.</td><td>none</td></tr>
+  </table>
+  </div>
+  <p style="margin-top:20px"><strong>The one variable.</strong> The order of two blocks. Same wording, same styling, same story, same everything else.</p>
+  <p><strong>Split.</strong> 50/50 per visitor, and a returning reader stays in the arm they were first given.</p>
+</section>
+
+<section>
+  <p class="kicker">Who is in it</p>
+  <h2>Population and enrollment</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Pages</td><td>Newsposts</td></tr>
+    <tr><td>Enrollment</td><td>By placement. A story is in the test wherever the placement rendered its marker.</td></tr>
+    <tr><td>Why</td><td>Both blocks have to be present for the swap to mean anything. A story missing either one is never counted in either arm.</td></tr>
+    <tr><td>auto_enroll</td><td>true, so stories published after launch join automatically</td></tr>
+    <tr><td>Backfill</td><td>Yes, every published newspost, run after the deploy and before the activity goes live</td></tr>
+    <tr><td>Editor opt-out</td><td>Per story, in the Target Activities sidebar panel. Switching a story off is final.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">Placement</p>
+  <h2>What the code touches</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Placement</td><td><code>editors-picks</code></td></tr>
+    <tr><td>Companion</td><td><code>newsletter-signup</code>, the second block the arms exchange with</td></tr>
+    <tr><td>Aspects</td><td>Placement only</td></tr>
+    <tr><td>Why</td><td>Nothing about either block&rsquo;s content or wording differs between arms. Only where they sit.</td></tr>
+    <tr><td>Deadline</td><td>1,200 ms, the A/B default, with both blocks held hidden until Target answers</td></tr>
+  </table>
+  </div>
+  <p style="margin-top:20px">Collisions were checked against the registered activities, the open pull requests and the live Target activity list. Nothing else holds a Placement aspect on either block.</p>
+</section>
+
+<section>
+  <p class="kicker">How we count</p>
+  <h2>Measured on page load, not on scroll</h2>
+  <p class="big">Every reader served the story is counted, whether or not they scrolled far enough to see either block.</p>
+  <p>Scroll-into-view would be wrong here. The two arms start the blocks at different points in the page, so counting on scroll would count a different set of readers in each arm and the comparison would be meaningless.</p>
+  <p>This makes the headline number conservative: it is the rate over everybody enrolled, including readers who left after two paragraphs. A second rate, over readers who reached the block, is reported alongside it to explain the result, never to decide it.</p>
+</section>
+
+<section>
+  <p class="kicker">Goals</p>
+  <h2>What we measure</h2>
+  <ul>
+    <li><strong>Primary.</strong> Completed newsletter sign-ups, divided by readers entered. Reported through <code>ngnTargetReportConversion</code> on the sign-up confirmation.</li>
+    <li><strong>Secondary.</strong> Time on site, page views per visit, and clicks on Editor&rsquo;s Picks.</li>
+    <li><strong>Guardrails.</strong> Sample ratio, checked weekly against chi-square p &gt; 0.01, plus an editorial spot check that no enrolled story renders the two blocks adjacent or stacked oddly.</li>
+  </ul>
+  <p style="margin-top:18px">Mobile and desktop are reported separately, but directionally only. The test is powered for the whole audience, not for either device on its own.</p>
+</section>
+
+<section>
+  <p class="kicker">Sizing</p>
+  <h2>How long it has to run</h2>
+  <p>The real baseline sign-up rate has to be read from the current Target report before this brief is approved. Until then, here is the sample the test needs at three plausible baselines, so reviewers can see the shape of the commitment.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>If today&rsquo;s sign-up rate is</th><th>A 20% lift means</th><th class="num">Readers needed per arm</th></tr>
+    <tr><td class="num">0.5%</td><td class="num">0.60%</td><td class="num">85,800</td></tr>
+    <tr><td class="num">1.0%</td><td class="num">1.20%</td><td class="num">42,600</td></tr>
+    <tr><td class="num">2.0%</td><td class="num">2.40%</td><td class="num">21,100</td></tr>
+  </table>
+  </div>
+  <p style="margin-top:20px">Two-proportion test, alpha 0.05 two-sided, power 0.80. The stopping rule is pre-registered at a 20% relative lift and does not move once the test is live.</p>
+  <p><strong>Calendar.</strong> At least two full weeks whatever the numbers say, so a weekday-versus-weekend pattern cannot be mistaken for a result. Four weeks holds for any sign-up rate at or above 1%. Stop at eight weeks regardless.</p>
+  <p><strong>Not detectable at this traffic.</strong> Anything smaller than a 20% relative change. Declared up front so nobody reads a flat result as proof that position does not matter.</p>
+</section>
+
+<section>
+  <p class="kicker">Threats</p>
+  <h2>What could make this wrong</h2>
+  <ol>
+    <li><strong>No pre-hide.</strong> The framework cannot hide the page before Target answers, so the control is visible from first paint and the treatment swaps in a moment later. That small flicker sits only on the treatment arm and could suppress its number, which makes a positive result safer to trust than a flat one.</li>
+    <li><strong>Stories an editor switched off before 11 September 2026 are invisible to the backfill.</strong> A story once pulled from a different test can return in this one. Editors can still switch it off in the sidebar.</li>
+    <li><strong>A reader who signs up elsewhere is still counted.</strong> Someone who joins through the footer form, not the in-article one, counts as a sign-up on whichever arm they were in. This adds noise evenly to both arms rather than bias to one.</li>
+  </ol>
+</section>
+
+<section>
+  <p class="kicker">Before this is built</p>
+  <h2>Three things to settle</h2>
+  <ol>
+    <li><strong>The real baseline sign-up rate</strong>, from the current Target report, so the sizing table above becomes one row instead of three.</li>
+    <li><strong>Whether a 20% lift is the right bar.</strong> It is the number used on previous NGN placement tests. If a smaller change would still move the decision, the test needs more traffic and a longer run.</li>
+    <li><strong>Whether clicks on Editor&rsquo;s Picks are a guardrail or a second goal.</strong> Right now they are a guardrail, which means a drop there does not stop the test unless it is large.</li>
+  </ol>
+</section>
+
+<section>
+  <p class="kicker">Review</p>
+  <h2>Where this stands</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Date</th><th>Raised by</th><th>Point</th><th>Changed</th></tr>
+    <tr><td class="num">2026-12-10</td><td>Thara Messeroux</td><td>The control is not a clean &ldquo;before&rdquo;, because 4 of 24 live stories already run the sign-up first.</td><td>Enrollment now requires Editor&rsquo;s Picks above the sign-up at page load.</td></tr>
+  </table>
+  </div>
+  <p style="margin-top:20px">No code is written against this brief until it is approved. Nothing is created in Adobe Target by this document.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Brief for <strong>NEWS-413</strong>, Northeastern Global News. The approved design is at <a href="https://thara-messeroux.github.io/ngn-editors-picks-newsletter-swap/">the design page</a>.</p>
+  <p>Written by <a href="https://github.com/thara-messeroux">Thara Messeroux</a>.</p>
+</footer>
+
+</div>
+</body>
+</html>
