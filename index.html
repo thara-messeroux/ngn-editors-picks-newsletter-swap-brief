@@ -38,8 +38,7 @@ h1 em{font-style:normal;color:var(--a)}
 .meta a{color:var(--a);text-decoration:none;border-bottom:1px solid var(--line)}
 
 section{padding:56px 0;border-top:1px solid var(--hair)}
-h2{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.014em;margin:0 0 6px}
-.kicker{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);font-weight:500;margin:0 0 14px}
+h2{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.014em;margin:0 0 18px}
 p{margin:0 0 15px;max-width:62ch}
 p:last-child{margin-bottom:0}
 .big{font-size:19px;color:var(--fg);line-height:1.55;max-width:54ch}
@@ -62,7 +61,7 @@ li strong{color:var(--fg)}
 .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;letter-spacing:-.02em;margin:0 0 8px}
 .stat span{font-size:13px;color:var(--soft);line-height:1.45;display:block}
 
-.flag{border:1px solid var(--line);border-left:2px solid var(--a);border-radius:0 12px 12px 0;padding:18px 22px;margin:24px 0 0;background:var(--raised);box-shadow:var(--shadow)}
+.flag{border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:24px 0 0;background:var(--hair);box-shadow:none}
 .flag p{margin:0;font-size:15px;color:var(--mid)}
 .flag p+p{margin-top:10px}
 
@@ -99,7 +98,6 @@ a{color:var(--a)}
 <main>
 
 <section>
-  <p class="kicker">The question</p>
   <h2>What we are asking</h2>
   <p class="big">If the newsletter sign-up appears before Editor&rsquo;s Picks instead of after it, do more readers sign up?</p>
   <p><strong>The decision.</strong> If sign-ups rise by a fifth or more, the sign-up block moves above Editor&rsquo;s Picks on every story. If they do not, the order stays as it is and we stop asking.</p>
@@ -107,7 +105,6 @@ a{color:var(--a)}
 </section>
 
 <section>
-  <p class="kicker">What we already know</p>
   <h2>There is a normal order, and it is Editor&rsquo;s Picks first</h2>
   <p>Before writing this, I read 24 live stories linked from the Northeastern Global News homepage and recorded which of the two blocks appears higher on the page.</p>
   <div class="stat">
@@ -122,14 +119,12 @@ a{color:var(--a)}
 </section>
 
 <section>
-  <p class="kicker">Hypothesis</p>
   <h2>Why we think position moves the number</h2>
   <p class="big">Because the sign-up form sits below a block of recommended stories, and a reader who clicks a recommendation never reaches it, we believe putting the sign-up first will raise newsletter sign-ups among readers who finish the story.</p>
   <p>We will know this is true when completed sign-ups show a <em class="hl">20% relative lift</em> at 95% confidence, once the sample below is reached.</p>
 </section>
 
 <section>
-  <p class="kicker">The two arms</p>
   <h2>What each reader sees</h2>
   <div class="scroll">
   <table>
@@ -143,7 +138,6 @@ a{color:var(--a)}
 </section>
 
 <section>
-  <p class="kicker">Who is in it</p>
   <h2>Population and enrollment</h2>
   <div class="scroll">
   <table>
@@ -159,7 +153,6 @@ a{color:var(--a)}
 </section>
 
 <section>
-  <p class="kicker">Placement</p>
   <h2>What the code touches</h2>
   <div class="scroll">
   <table>
@@ -175,7 +168,6 @@ a{color:var(--a)}
 </section>
 
 <section>
-  <p class="kicker">How we count</p>
   <h2>Measured on page load, not on scroll</h2>
   <p class="big">Every reader served the story is counted, whether or not they scrolled far enough to see either block.</p>
   <p>Scroll-into-view would be wrong here. The two arms start the blocks at different points in the page, so counting on scroll would count a different set of readers in each arm and the comparison would be meaningless.</p>
@@ -183,7 +175,6 @@ a{color:var(--a)}
 </section>
 
 <section>
-  <p class="kicker">Goals</p>
   <h2>What we measure</h2>
   <ul>
     <li><strong>Primary.</strong> Completed newsletter sign-ups, divided by readers entered. Reported through <code>ngnTargetReportConversion</code> on the sign-up confirmation.</li>
@@ -194,7 +185,6 @@ a{color:var(--a)}
 </section>
 
 <section>
-  <p class="kicker">Sizing</p>
   <h2>How long it has to run</h2>
   <p>The real baseline sign-up rate has to be read from the current Target report before this brief is approved. Until then, here is the sample the test needs at three plausible baselines, so reviewers can see the shape of the commitment.</p>
   <div class="scroll">
@@ -211,7 +201,6 @@ a{color:var(--a)}
 </section>
 
 <section>
-  <p class="kicker">Threats</p>
   <h2>What could make this wrong</h2>
   <ol>
     <li><strong>No pre-hide.</strong> The framework cannot hide the page before Target answers, so the control is visible from first paint and the treatment swaps in a moment later. That small flicker sits only on the treatment arm and could suppress its number, which makes a positive result safer to trust than a flat one.</li>
@@ -221,7 +210,6 @@ a{color:var(--a)}
 </section>
 
 <section>
-  <p class="kicker">Before this is built</p>
   <h2>Three things to settle</h2>
   <ol>
     <li><strong>The real baseline sign-up rate</strong>, from the current Target report, so the sizing table above becomes one row instead of three.</li>
@@ -231,7 +219,6 @@ a{color:var(--a)}
 </section>
 
 <section>
-  <p class="kicker">Review</p>
   <h2>Where this stands</h2>
   <div class="scroll">
   <table>

@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-10T17:36:00.719Z",
+        "reason": "Claude's call: matches the already-published NEWS-413 design page, which uses the same face; a third font would break the pair"
+      }
+    ]
+  }
+}
