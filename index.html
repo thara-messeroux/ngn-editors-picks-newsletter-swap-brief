@@ -101,7 +101,7 @@ footer p{margin:0 0 6px}
 
 <header>
   <h1>Should the newsletter sign-up come <em>before</em> Editor's Picks?</h1>
-  <p class="lede">On most Northeastern Global News stories, Editor's Picks comes first and the newsletter sign-up sits near the end. This test shows half of readers the reverse order, then counts who reaches for the form.</p>
+  <p class="lede">On most Northeastern Global News stories, Editor's Picks comes first and the newsletter sign-up sits near the end. This test reverses the order for half of readers, to see whether more of them reach for the form.</p>
   <dl class="meta">
     <div><dt>Ticket</dt><dd>NEWS-413</dd></div>
     <div><dt>Status</dt><dd>Design approved. Brief in review.</dd></div>
@@ -112,7 +112,7 @@ footer p{margin:0 0 6px}
 
 <section id="approving">
   <h2>What you're approving</h2>
-  <p>One change to the page. The rule for reading the result is written here, before any data arrives, so nobody can bend it afterwards.</p>
+  <p>We're changing one thing on the page. The rule below sets out how we'll make the decision, before we see any results.</p>
 
   <div class="pair" role="img" aria-label="Two diagrams of a story. In Experience A, Editor's Picks sits above the newsletter sign-up. In Experience B the two have traded places.">
     <div class="exp">
@@ -135,15 +135,15 @@ footer p{margin:0 0 6px}
   <p class="small">An Experience is Adobe Target's word for one version of the page. Half of readers get each.</p>
 
   <h3>The yardstick</h3>
-  <p>The share of readers who click into the email field. We're looking for a <b>20% relative lift</b>. A rate of 2.0% would need to reach 2.4%.</p>
+  <p>We're measuring the share of readers who click into the email field, with a target of a <b>20% relative lift</b>. A rate of 2.0% would need to reach 2.4%.</p>
 
   <h3>The rule</h3>
   <div class="scroll"><table>
     <thead><tr><th>Reaching for the form</th><th>Editor's Picks clicks</th><th>What we do</th></tr></thead>
     <tbody>
       <tr><td>Up 20% or more</td><td>Not down more than 20%</td><td><span class="ship">Ship sign-up first</span> as the standard order.</td></tr>
-      <tr><td>Up 20% or more</td><td>Down more than 20%</td><td>Don't ship on this test alone. It trades story clicks for sign-ups, so both numbers go to the newsroom.</td></tr>
-      <tr><td>Not up 20%</td><td>Either way</td><td>Keep today's order. The position question is closed for this layout.</td></tr>
+      <tr><td>Up 20% or more</td><td>Down more than 20%</td><td>Don't ship based on this test alone. We'd be trading story clicks for sign-ups, so the newsroom reviews both numbers.</td></tr>
+      <tr><td>Not up 20%</td><td>Either way</td><td>Keep today's order. This settles the position question for this layout.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -155,7 +155,7 @@ footer p{margin:0 0 6px}
     <div><dt>name</dt><dd>Editor's Picks and newsletter sign-up, swapped</dd></div>
     <div><dt>owner</dt><dd>Thara Messeroux</dd></div>
     <div><dt>ticket</dt><dd>NEWS-413 (Atlas: NUEAC-443)</dd></div>
-    <div><dt>branch</dt><dd><code>NEWS-413-editors-picks-newsletter-swap</code>. Not created. It's cut from <code>develop</code> once this brief is approved.</dd></div>
+    <div><dt>branch</dt><dd><code>NEWS-413-editors-picks-newsletter-swap</code>. Not created yet. We'll cut it from <code>develop</code> once this brief is approved.</dd></div>
     <div><dt>type</dt><dd>A/B Test</dd></div>
     <div><dt>status</dt><dd>designed</dd></div>
     <div><dt>confluence</dt><dd>Not published yet. This page is the review copy.</dd></div>
@@ -165,50 +165,51 @@ footer p{margin:0 0 6px}
 <section id="question">
   <h2>The question, and the decision it informs</h2>
   <p><b>Question.</b> On a story that carries both blocks, do more readers reach for the newsletter form when it comes before Editor's Picks?</p>
-  <p><b>Decision.</b> The three-row rule above. It ships the new order, keeps today's, or hands a trade-off to the newsroom.</p>
-  <p><b>What it will not answer.</b> Whether a third position beats both, or whether one block that combines the two would. It also can't prove a change in completed subscriptions, which are too rare to measure here.</p>
+  <p><b>Decision.</b> We'll follow the three-row rule above. It ships the new order, keeps today's, or sends a trade-off to the newsroom.</p>
+  <p><b>What it will not answer.</b> Whether a third position works better than either order, or whether combining the two blocks would help. Completed subscriptions are also too rare for this test to prove a change.</p>
 </section>
 
 <section id="hypothesis">
   <h2>Hypothesis</h2>
-  <p><b>The form.</b> Because the form sits a median 86% of the way down a story, and only 28.6% of mobile readers scroll that far, we believe moving it to where Editor's Picks sits will cause more readers to reach for it. We'll know this is true when readers who touch the email field show a 20% relative lift at 95% confidence, once the pre-registered sample is reached.</p>
-  <p><b>Editor's Picks.</b> Moving the list toward the end puts it in front of fewer readers, so we expect its clicks to fall. Readers who finish a story may click more often. The test reads the net effect, and the rule says how much of a fall is too much.</p>
+  <p><b>The form.</b> The form sits a median 86% of the way down a story, but only 28.6% of mobile readers scroll that far. We expect more readers to reach for it if we move it to where Editor's Picks sits.</p>
+  <p>We'll look for a 20% relative lift in readers who touch the email field, at 95% confidence, once we reach the pre-registered sample.</p>
+  <p><b>Editor's Picks.</b> We expect fewer clicks, because fewer readers will see the list near the end of the story. Those who finish reading may be more likely to click. The test measures the overall effect, with the acceptable drop set in the rule above.</p>
   <p class="small">Scroll figures: Microsoft Clarity, 7 to 20 November 2026, 52,869 mobile story views.</p>
 </section>
 
 <section id="population">
   <h2>Population and enrollment</h2>
-  <p>I read 24 live stories linked from the homepage and noted which block sits higher.</p>
+  <p>I read 24 live stories linked from the homepage and checked which block comes first.</p>
   <div class="tally">
     <div><b>19</b><span>Editor's Picks first</span></div>
     <div><b>4</b><span>Sign-up first</span></div>
     <div><b>1</b><span>Editor's Picks only</span></div>
   </div>
-  <p>So there's a normal order: picks first. But "the story as published" doesn't mean the same thing everywhere, because all four exceptions are commencement pieces and the monarch story on the design page runs sign-up first too.</p>
-  <p><b>The fix: a story is in the test only when both blocks render and Editor's Picks comes first.</b> The server checks the order as it builds the page, so every reader of a story gets the same answer. Sign-up-first stories are left out and render as published.</p>
-  <p>That costs roughly one story in six. It buys a control that means one thing.</p>
+  <p>Editor's Picks usually comes first, but the published order isn't consistent across stories. All four exceptions are commencement pieces, and the monarch story on the design page, which sits outside that sample, runs sign-up first too.</p>
+  <p><b>The fix: a story is in the test only when both blocks render and Editor's Picks comes first.</b> The server checks the order when it builds the page, so the answer is the same for every reader of that story. Sign-up-first stories stay out of the test and render as published.</p>
+  <p>We'll leave out roughly one story in six to keep the control consistent.</p>
   <dl class="f">
     <div><dt>pages</dt><dd>Newsposts (stories), from the placement below.</dd></div>
-    <div><dt>enrollment</dt><dd>By placement. The test runs wherever both blocks printed their marker, with no list of posts to keep.</dd></div>
-    <div><dt>why this enrollment</dt><dd>The question is about every reader of the normal layout. Nothing is hand-picked, so no story can be missed.</dd></div>
-    <div><dt>order condition</dt><dd><span class="na">not available</span> as a framework setting. The activity's own render step has to carry it.</dd></div>
+    <div><dt>enrollment</dt><dd>By placement. The test runs wherever both blocks printed their marker. There's no list of posts to maintain.</dd></div>
+    <div><dt>why this enrollment</dt><dd>We're interested in every reader of the normal layout. Nothing is picked by hand, so no story can be left off a list.</dd></div>
+    <div><dt>order condition</dt><dd><span class="na">not available</span> as a framework setting. We'll need to handle it in the activity's own render step.</dd></div>
     <div><dt>auto_enroll</dt><dd>Not applicable. It belongs to per-post enrollment.</dd></div>
-    <div><dt>backfill</dt><dd>Not applicable. By-placement enrollment already reaches the published archive.</dd></div>
+    <div><dt>backfill</dt><dd>Not applicable. By-placement enrollment already covers the published archive.</dd></div>
     <div><dt>editor opt-out</dt><dd>Per story. Switching off <b>Run Target activities here</b> on either block takes that story out.</dd></div>
   </dl>
 </section>
 
 <section id="placement">
   <h2>Placement and aspects</h2>
-  <p>A placement is a marked spot on the page where a test may run. An aspect is the one thing about that spot the test changes.</p>
+  <p>A placement marks where a test can run on the page. An aspect is what the test changes at that spot.</p>
   <dl class="f">
-    <div><dt>placement</dt><dd><code>editors-picks</code>, registered. This is the measured block, so its clicks are counted.</dd></div>
-    <div><dt>companion</dt><dd><code>newsletter-signup</code>, a new case, rendered by the newsletter sign-up block. Both blocks move on one decision, so no reader gets half a swap.</dd></div>
+    <div><dt>placement</dt><dd><code>editors-picks</code>, registered. We measure clicks on this block.</dd></div>
+    <div><dt>companion</dt><dd><code>newsletter-signup</code>, a new case, rendered by the newsletter sign-up block. One decision controls both blocks, so readers never see half a swap.</dd></div>
     <div><dt>aspects</dt><dd>Placement</dd></div>
-    <div><dt>why these aspects</dt><dd>The Experiences differ only in where the two blocks sit. The form is identical, and Editor's Picks shows the same stories.</dd></div>
-    <div><dt>location (mbox)</dt><dd><code>editors-picks--placement</code>, derived. An mbox is the named slot Target delivers a decision to.</dd></div>
+    <div><dt>why these aspects</dt><dd>Only the positions change between Experiences. Readers see the same form and the same stories in Editor's Picks.</dd></div>
+    <div><dt>location (mbox)</dt><dd><code>editors-picks--placement</code>, derived. An mbox is the named slot where Target delivers its decision.</dd></div>
     <div><dt>pages</dt><dd>Newsposts</dd></div>
-    <div><dt>deadline</dt><dd>The A/B default, 1,200 ms, with both blocks held hidden until Target decides. A late answer leaves the published order and counts no one.</dd></div>
+    <div><dt>deadline</dt><dd>The A/B default of 1,200 ms. Both blocks stay hidden until Target decides. If the answer comes late, the page keeps its published order and the reader isn't counted.</dd></div>
   </dl>
 </section>
 
@@ -220,54 +221,54 @@ footer p{margin:0 0 6px}
     <tbody>
       <tr><td>Slug / name</td><td>Every <code>SLUG</code> on <code>develop</code>, the 31 open pull requests, and Target's 62 activities by name. Closed PR 1049 was this test's first attempt and never merged.</td><td>none</td></tr>
       <tr><td>Aspect at both placements</td><td>The four registered activities on <code>develop</code>. Recommended for You holds Content and Copy at <code>editors-picks</code>. Nothing holds Placement.</td><td>none</td></tr>
-      <tr><td>Location <code>editors-picks--placement</code></td><td>Target's Activities list, by name and status. The last test here, 353400, has been Inactive since 23 November. Each activity's own location wasn't opened, so the Target build re-runs this row.</td><td>none found</td></tr>
+      <tr><td>Location <code>editors-picks--placement</code></td><td>Target's Activities list, by name and status. The last test here, 353400, has been Inactive since 23 November. We didn't open each activity's own location, so we'll repeat this check during the Target build.</td><td>none found</td></tr>
       <tr><td>Nested placement</td><td>On the live monarch story both blocks are direct children of the story body. Neither sits inside the other.</td><td>none</td></tr>
-      <tr><td>Page, outside the framework</td><td>Six activities are Live in Target. None is named for either block. Their selectors can't be read from outside, so Zach re-confirms what he cleared on 25 November.</td><td>none found</td></tr>
+      <tr><td>Page, outside the framework</td><td>Six activities are Live in Target. None is named for either block. We can't read their selectors from outside, so Zach will confirm what he cleared on 25 November.</td><td>none found</td></tr>
     </tbody>
   </table></div>
-  <p><b>Other aspects of this placement.</b> <code>recommended-for-you</code> (Experience Targeting, live, 351649) fills Editor's Picks with the same stories in both Experiences, so this test compares order alone.</p>
-  <p>One side effect. Recommended for You counts a reader when Editor's Picks scrolls into view, and Experience B moves the list lower. Read its numbers as directional while this test runs.</p>
+  <p><b>Other aspects of this placement.</b> <code>recommended-for-you</code> (Experience Targeting, live, 351649) fills Editor's Picks with the same stories in both Experiences, so we're only comparing order.</p>
+  <p>One side effect. Recommended for You counts a reader when Editor's Picks scrolls into view, and Experience B moves the list lower, so its numbers are directional while this test runs.</p>
 </section>
 
 <section id="measurement">
   <h2>Measurement</h2>
   <dl class="f">
     <div><dt>measurement</dt><dd><code>Measurement::PageLoad</code>. Every reader served the story is counted.</dd></div>
-    <div><dt>why</dt><dd>Experience B changes how far a reader scrolls before each block. Counting on scroll would count a different crowd in each Experience.</dd></div>
+    <div><dt>why</dt><dd>Readers in Experience B scroll a different distance to reach each block. If we counted on scroll, we'd be comparing different groups of readers.</dd></div>
   </dl>
 </section>
 
 <section id="experiences">
   <h2>Experiences</h2>
-  <p><b>Shape:</b> experience-id. No Offer is delivered. The page reads which Experience Target drew and shows that order.</p>
+  <p><b>Shape:</b> experience-id. No Offer is delivered. The page reads which Experience Target picked and shows that order.</p>
   <div class="scroll"><table>
     <thead><tr><th>#</th><th>Target experience name</th><th>What the reader sees</th><th>Offer</th></tr></thead>
     <tbody>
-      <tr><td class="n">0</td><td>Experience A - Picks first</td><td>Control. Exactly what renders today on an enrolled story.</td><td>none</td></tr>
-      <tr><td class="n">1</td><td>Experience B - Sign-up first</td><td>The sign-up where Editor's Picks was, and Editor's Picks where the sign-up was.</td><td>none</td></tr>
+      <tr><td class="n">0</td><td>Experience A - Picks first</td><td>Control. The enrolled story renders exactly as it does today.</td><td>none</td></tr>
+      <tr><td class="n">1</td><td>Experience B - Sign-up first</td><td>The two blocks switch positions.</td><td>none</td></tr>
     </tbody>
   </table></div>
-  <p><b>The variable.</b> The order of two blocks. Their content, wording and styling stay the same.</p>
+  <p><b>The variable.</b> We're changing the order of the two blocks. Their content, wording and styling stay the same.</p>
 </section>
 
 <section id="goals">
   <h2>Goals</h2>
   <dl class="f">
-    <div><dt>metric</dt><dd><code>Metric::Conversion</code>, event <code>newsletter-form-engaged</code>. The form reports it the first time a reader clicks into the email field, once per reader.</dd></div>
+    <div><dt>metric</dt><dd><code>Metric::Conversion</code>, event <code>newsletter-form-engaged</code>. The form reports the first click into the email field, once per reader.</dd></div>
     <div><dt>Primary</dt><dd>Readers who reached for the email field ÷ readers who entered.</dd></div>
-    <div><dt>Read with it</dt><dd>Readers who clicked a story in Editor's Picks ÷ readers who entered. It's the second column of the rule.</dd></div>
+    <div><dt>Read with it</dt><dd>Readers who clicked a story in Editor's Picks ÷ readers who entered. This is the second column of the rule.</dd></div>
     <div><dt>Secondary</dt><dd>Completed sign-ups, directional only. Time on Site and Page Views per visit, as on every NGN test.</dd></div>
-    <div><dt>Among readers who reached each block</dt><dd><span class="na">not available.</span> The framework counts one crowd per activity. A second count was drafted on PR 1049 and needs its own ticket and review first.</dd></div>
-    <div><dt>Guardrails</dt><dd>Sample ratio, weekly (chi-square p &gt; 0.01). An editorial spot check that neither block lands badly.</dd></div>
-    <div><dt>Reporting audiences</dt><dd>Mobile and desktop, directional only. The test is powered for the whole.</dd></div>
+    <div><dt>Among readers who reached each block</dt><dd><span class="na">not available.</span> The framework counts one group of readers per activity. We drafted a second count on PR 1049, but it needs its own ticket and review first.</dd></div>
+    <div><dt>Guardrails</dt><dd>Sample ratio, weekly (chi-square p &gt; 0.01). An editorial spot check that both blocks sit well on the page.</dd></div>
+    <div><dt>Reporting audiences</dt><dd>Mobile and desktop, directional only. The test is powered for the full audience.</dd></div>
   </dl>
-  <p><b>Why not completed sign-ups?</b> They're the outcome we want. There are about two a day, and proving a 20% lift at that rate would take over a million readers per Experience.</p>
-  <p>Reaching for the field asks the same question at a rate we can measure. If reach rises and sign-ups don't, position was never the problem.</p>
+  <p><b>Why not completed sign-ups?</b> That's the outcome we want, but we get about two a day. Proving a 20% lift at that rate would take over a million readers per Experience.</p>
+  <p>Clicks into the field give us a way to measure whether position makes a difference. If more readers reach for the form but don't sign up, position wasn't the problem. That's worth knowing too.</p>
 </section>
 
 <section id="sizing">
   <h2>Sizing</h2>
-  <p><b>The baseline isn't known.</b> Nothing on the site reports a click into the email field today, and no Target activity counts sign-ups, so the Target report has no rate to read. Rather than invent one, here are three.</p>
+  <p><b>The baseline isn't known.</b> Nothing on the site reports clicks into the email field today, and no Target activity counts sign-ups either, so there's no rate in the Target report. We've sized the test for three possible rates.</p>
   <div class="scroll"><table>
     <thead><tr><th>If today's rate is</th><th>A 20% lift is</th><th>Readers per Experience</th><th>Run time</th></tr></thead>
     <tbody>
@@ -280,17 +281,18 @@ footer p{margin:0 0 6px}
   <div class="scroll"><table>
     <thead><tr><th>Input</th><th>Value</th><th>Source</th></tr></thead>
     <tbody>
-      <tr><td>Baseline, reaching for the form</td><td>not measured</td><td>The event doesn't exist yet. Fixed by the day-7 rule below.</td></tr>
+      <tr><td>Baseline, reaching for the form</td><td>not measured</td><td>The event doesn't exist yet. We'll use the day-7 rule below.</td></tr>
       <tr><td>Baseline, Editor's Picks clicks</td><td class="n">0.83%</td><td>Parse.ly, four weeks to 25 November 2026, from the PR 1049 brief.</td></tr>
       <tr><td>Baseline, completed sign-ups</td><td class="n">0.04%</td><td>Same.</td></tr>
       <tr><td>Entrants per day, both Experiences</td><td class="n">about 2,500</td><td>Same: 2,000 to 4,000 on stories with both blocks, less the one in six left out.</td></tr>
       <tr><td>Relative MDE, pre-registered</td><td class="n">20%</td><td>Decision. MDE is the smallest lift the test is built to prove.</td></tr>
-      <tr><td>Calendar</td><td>2 to 8 weeks</td><td>Decision. At least two full weeks, stop at eight.</td></tr>
+      <tr><td>Calendar</td><td>2 to 8 weeks</td><td>Decision. We'll run for at least two full weeks and stop at eight.</td></tr>
     </tbody>
   </table></div>
-  <p><b>The day-7 rule.</b> On day 7 we read one number: the form rate for both Experiences added together. It can't show which one is ahead, and it picks the row above.</p>
-  <p>If that rate is under about 0.6%, a 20% lift can't be proven in eight weeks, and the bar becomes 30%. Editor's Picks needs about 42,200 readers per Experience to show a 20% fall, so plan on five weeks either way.</p>
-  <p><b>Not detectable at this traffic:</b> any change in completed sign-ups, and any lift under 20%. Declared up front.</p>
+  <p><b>The day-7 rule.</b> On day 7, we'll look at the combined form rate across both Experiences and pick the row above. This won't reveal which Experience is ahead.</p>
+  <p>If the rate is under about 0.6%, we can't prove a 20% lift in eight weeks. The bar then becomes 30%.</p>
+  <p>Editor's Picks needs about 42,200 readers per Experience to show a 20% fall, so we should plan for five weeks either way.</p>
+  <p><b>Not detectable at this traffic:</b> any change in completed sign-ups, and any lift under 20%. We're setting these limits before launch.</p>
 </section>
 
 <section id="allocation">
@@ -301,12 +303,12 @@ footer p{margin:0 0 6px}
 <section id="threats">
   <h2>Threats to validity</h2>
   <ol>
-    <li><b>Pre-hide is available, at a cost.</b> Both blocks stay hidden until Target decides, so nobody watches them jump. Once the activity is switched on, though, that hold applies to every Editor's Picks and every sign-up form on the site, including stories that aren't in the test.</li>
-    <li><b>Switch-offs before 2026-09-11: not applicable.</b> There's no backfill. An editor's switch on either block still works.</li>
-    <li><b>Reaching for the field isn't subscribing.</b> It's a stand-in. Completed sign-ups are read beside it, and they're too rare to settle anything.</li>
-    <li><b>Two things move at once.</b> A win can't be credited to the form's new spot alone, because Editor's Picks moved too.</li>
-    <li><b>The result speaks for the normal layout only.</b> Sign-up-first stories are left out, and they may be a different kind of story.</li>
-    <li><b>The traffic figures are borrowed.</b> They come from the PR 1049 brief and need a fresh read before launch.</li>
+    <li><b>Pre-hide is available, at a cost.</b> Hiding both blocks until Target decides keeps readers from seeing them move, but once we switch the activity on, the hold applies to every Editor's Picks and sign-up form on the site. That includes stories outside the test.</li>
+    <li><b>Switch-offs before 2026-09-11: not applicable.</b> There's no backfill, and editors can still switch a story out on either block.</li>
+    <li><b>Reaching for the field isn't subscribing.</b> We'll use it as a stand-in and report completed sign-ups alongside it. There aren't enough subscriptions to draw a firm conclusion from them.</li>
+    <li><b>Two things move at once.</b> Editor's Picks moves too. So we can't credit a win to the form's new position alone.</li>
+    <li><b>The result speaks for the normal layout only.</b> We leave out sign-up-first stories, which may differ from the stories we're testing.</li>
+    <li><b>The traffic figures are borrowed.</b> We're using the figures from the PR 1049 brief for now. They need to be checked again before launch.</li>
   </ol>
 </section>
 
@@ -315,8 +317,8 @@ footer p{margin:0 0 6px}
   <div class="scroll"><table>
     <thead><tr><th>Date</th><th>Raised by</th><th>Point</th><th>Answer</th><th>Changed</th></tr></thead>
     <tbody>
-      <tr><td class="n">2026-12-03</td><td>Zach Christensen</td><td>Cover subscriptions, an Editor's Picks hypothesis, readers who reach each block, and what happens when results split.</td><td>Three are in. The count of readers who reach each block is marked not available, with what it needs.</td><td>Hypothesis, Goals, the rule</td></tr>
-      <tr><td class="n">2026-12-09</td><td>Alex</td><td>One bar, not 12% in one place and 20% in another. Say what's true now.</td><td>20% everywhere. Earlier drafts stay on PR 1049.</td><td>Whole brief</td></tr>
+      <tr><td class="n">2026-12-03</td><td>Zach Christensen</td><td>Cover subscriptions, an Editor's Picks hypothesis, readers who reach each block, and what happens when results split.</td><td>Three are covered. The count of readers who reach each block is marked not available, with what it needs.</td><td>Hypothesis, Goals, the rule</td></tr>
+      <tr><td class="n">2026-12-09</td><td>Alex</td><td>One bar, not 12% in one place and 20% in another. Say what's true now.</td><td>20% throughout. Earlier drafts stay on PR 1049.</td><td>Whole brief</td></tr>
       <tr><td class="n">2026-12-10</td><td>Thara Messeroux</td><td>The control isn't the same on every story. 4 of 24 already run sign-up first.</td><td>A story enters only when Editor's Picks comes first.</td><td>Population and enrollment</td></tr>
     </tbody>
   </table></div>
@@ -325,7 +327,7 @@ footer p{margin:0 0 6px}
 
 <section id="target">
   <h2>Target</h2>
-  <p>Nothing has been created or changed in Adobe Target. This section is filled in at the Target build.</p>
+  <p>Nothing has been created or changed in Adobe Target. We'll fill in this section during the Target build.</p>
   <dl class="f">
     <div><dt>path taken</dt><dd>Not started.</dd></div>
     <div><dt>location (mbox)</dt><dd><code>editors-picks--placement</code></dd></div>
@@ -345,9 +347,9 @@ footer p{margin:0 0 6px}
   <h2>Before any code is written</h2>
   <div class="callout">
     <ol>
-      <li><b>The enrollment rule.</b> Do we leave sign-up-first stories out? The framework has no setting for it, so it's extra work that needs a yes.</li>
-      <li><b>Readers who reach each block.</b> Zach asked for this count and it doesn't exist yet. Either it's built first under its own ticket, or the test runs without it.</li>
-      <li><b>The hold.</b> Keep it sitewide, or drop it and let Experience B shift on screen.</li>
+      <li><b>The enrollment rule.</b> Can we agree to leave out stories that already run sign-up first? It's extra work, because the framework has no setting for it.</li>
+      <li><b>Readers who reach each block.</b> Zach asked for this count, which doesn't exist yet. We need to decide whether to build it first under its own ticket or go ahead without it.</li>
+      <li><b>The hold.</b> Do we keep the sitewide hold, so readers in Experience B never see the blocks move?</li>
     </ol>
   </div>
 </section>
