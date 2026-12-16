@@ -12,69 +12,69 @@
 
 ## The question, and the decision it informs
 
-**Question.** On stories with both blocks, are readers more likely to click into the newsletter form when it appears before Editor's Picks?
+**Question.** Will more readers click into the newsletter form if we move it above Editor's Picks on stories with both blocks?
 
-**Decision.** One rule, set before the test begins:
+**Decision.** Here's how we'll decide whether to keep the new order:
 
-| Reaching for the form | Editor's Picks clicks | What we do |
+| Clicks into the email field | Editor's Picks clicks | What we'll do |
 | --- | --- | --- |
-| Up 20% or more | Not down more than 20% | Ship sign-up first as the standard order |
-| Up 20% or more | Down more than 20% | Don't ship based on this test alone. The newsroom reviews both numbers |
+| Up 20% or more | Not down more than 20% | Make sign-up first the standard order |
+| Up 20% or more | Down more than 20% | Have the newsroom review both results before deciding whether to ship |
 | Not up 20% | Either way | Keep today's order |
 
-"Up" means up at 95% confidence. A lift that doesn't reach it counts as not up.
+We'll only count an increase if it meets the 95% confidence threshold.
 
-**What it will not answer.** Whether another position works better than either order, or whether combining the blocks would help. Completed subscriptions are too rare for this test to prove a change in them.
+**What it will not answer.** We won't know whether another position or a combined block would work better. We also don't get enough completed subscriptions to measure a change in them reliably.
 
 ## Hypothesis
 
-The form sits a median 86% of the way down a story. Only 28.6% of mobile readers scroll that far. We believe moving it up to where Editor's Picks sits will cause more readers to click into it.
+The form sits a median 86% of the way down a story, but only 28.6% of mobile readers scroll that far. I expect more readers to click into the form if we move it to where Editor's Picks sits today.
 
-We'll know this is true when clicks into the email field show a 20% relative lift at 95% confidence, once we reach the pre-registered sample.
+Once we reach our pre-registered sample, we'll look for a 20% relative lift in clicks into the email field at 95% confidence.
 
-Editor's Picks should lose some clicks, because fewer readers will see the list near the end of the story. The rule above sets how much of a drop we'll accept.
+I expect Editor's Picks to get fewer clicks, because fewer readers will see it near the end of the story. The decision rule accounts for that.
 
 Scroll figures: Microsoft Clarity, 7 to 20 November 2026, 52,869 mobile story views.
 
 ## Population and enrollment
 
 - **pages**: newsposts, from the placement below
-- **enrollment**: by placement, wherever both blocks rendered their marker
-- **why this enrollment**: we want to include every reader of the normal layout without selecting stories by hand.
+- **enrollment**: by placement, wherever both blocks render their marker
+- **why this enrollment**: we can include everyone reading a story with the usual layout, without having to pick stories by hand.
 - **auto_enroll**: not applicable
 - **backfill**: not applicable (by placement)
-- **editor opt-out**: per story. Turning off **Run Target activities here** on either block takes the story out.
-- **which stories take part**: only stories with both blocks and Editor's Picks first. I checked 24 live stories from the homepage: 19 run Editor's Picks first, 4 already run the sign-up first, and 1 has Editor's Picks only. Leaving out the sign-up-first stories keeps the control the same on every page. That's roughly one story in six.
-- **order condition**: **not available** as a framework setting. The activity must check the order when it renders.
+- **editor opt-out**: per story. Editors can take a story out by turning off **Run Target activities here** on either block.
+- **which stories take part**: only stories with both blocks and Editor's Picks first. I checked 24 live stories from the homepage: 19 have Editor's Picks first, 4 already have sign-up first, and 1 has Editor's Picks only. We'll leave out roughly one story in six so our control stays consistent.
+- **order condition**: **not available** as a framework setting. We'll need to check the order when the activity renders.
 
 ## Placement and aspects
 
-- **placement**: `editors-picks` — registered
-- **companion**: `newsletter-signup` — new case, rendered by the newsletter sign-up block. One decision controls both blocks, so they always swap together.
+- **placement**: `editors-picks` — already registered
+- **companion**: `newsletter-signup` — new case, rendered by the newsletter sign-up block. Both blocks use the same decision, so they always move together.
 - **aspects**: Placement
-- **why these aspects**: only the positions change. The form and the stories stay the same in both Experiences.
-- **location (mbox)**: `editors-picks--placement`, derived. An mbox is the named slot where Target delivers its decision.
+- **why these aspects**: readers will see the same form and stories in both Experiences. We're only changing where they appear.
+- **location (mbox)**: `editors-picks--placement`, derived. This is where Target delivers its decision.
 - **pages**: newsposts
-- **deadline**: the A/B default, 1,200 ms. Both blocks stay hidden until Target decides. If the decision comes late, the page keeps its published order and the reader isn't counted.
+- **deadline**: the A/B default of 1,200 ms. We'll hide both blocks while waiting for Target. If it takes longer, readers see the published order and aren't counted in the test.
 
 ## Collisions
 
 | Check | How | Result | Checked |
 | --- | --- | --- | --- |
-| Slug / name | Checked repo `SLUG` constants on `trunk`, the 35 open PRs and Target's 62 activities by name. Closed PR 1049 was the first attempt at this test and never merged | none | 2026-12-16; Target list 2026-12-10 |
-| Aspect at `editors-picks` and `newsletter-signup` | Checked the four registered activities. Only RFY uses `editors-picks`, and it holds Content + Copy | none | 2026-12-16 |
-| Location `editors-picks--placement` | Checked Target's Activities list by name and status. The last test here, 353400, has been inactive since 2026-11-23. Each activity's own location wasn't opened, so we'll repeat this check during the Target build | none found | 2026-12-10 |
-| Nested placement | On the live monarch story, both blocks are direct children of the story body | none | 2026-12-10 |
-| Page, outside the framework | Six activities are live in Target. None is named for either block. Their selectors can't be read from outside, so Zach will confirm | none found | 2026-12-10 |
+| Slug / name | I checked repo `SLUG` constants on `trunk`, the 35 open PRs and the names of Target's 62 activities. PR 1049 was the first attempt at this test. It closed without merging | none | 2026-12-16; Target list 2026-12-10 |
+| Aspect at `editors-picks` and `newsletter-signup` | I checked the four registered activities. Only RFY uses `editors-picks`, and it holds Content + Copy | none | 2026-12-16 |
+| Location `editors-picks--placement` | I checked the activity names and statuses in Target. The last test here, 353400, has been inactive since 2026-11-23. I haven't opened each activity's location, so we'll do that during the Target build | none found | 2026-12-10 |
+| Nested placement | Neither block sits inside the other on the live monarch story. Both are direct children of the story body | none | 2026-12-10 |
+| Page, outside the framework | Six activities are live in Target. None is named for either block. I can't see their selectors from outside, so Zach will confirm | none found | 2026-12-10 |
 
-**Other aspects of this placement:** `recommended-for-you` (RFY), Experience Targeting activity 351649, holds Content + Copy. It fills Editor's Picks with the same stories in both Experiences, so only the order differs.
+**Other aspects of this placement:** `recommended-for-you` (RFY), Experience Targeting activity 351649, holds Content + Copy. It provides the same stories for Editor's Picks in both Experiences. We're just moving the list.
 
-RFY counts readers when Editor's Picks comes into view. Since Experience B moves the list lower, we'll treat RFY's own numbers as directional during this test.
+RFY counts readers when the list comes into view. Since we're moving it further down in Experience B, we'll treat its results as directional while this test runs.
 
 ## Measurement
 
 - **measurement**: `Measurement::PageLoad`
-- **why**: Experience B changes how far readers scroll to reach each block. Counting on scroll would compare different groups of readers. Instead, we count every reader served the story.
+- **why**: readers in Experience B have to scroll a different distance to reach each block. To compare the two Experiences fairly, we'll count readers when the story loads rather than when they reach a block.
 
 ## Experiences
 
@@ -82,90 +82,90 @@ RFY counts readers when Editor's Picks comes into view. Since Experience B moves
 
 | # | Target experience name | What the reader sees | Offer |
 | --- | --- | --- | --- |
-| 0 | Experience A - Picks first | Control: the story as it appears today | none |
-| 1 | Experience B - Sign-up first | The two blocks switch places | none |
+| 0 | Experience A - Picks first | The control, exactly as the story appears today | none |
+| 1 | Experience B - Sign-up first | The same story with the blocks switched | none |
 
-The order above is the contract: `experience.id` 0, 1.
+We'll keep these IDs in this order in Target: `experience.id` 0, 1.
 
-**The variable.** The order of the two blocks. Their content, wording and styling stay the same.
+**The variable.** Where the two blocks appear. We won't change their content, wording or styling.
 
 ## Goals
 
-- **metric**: `Metric::Conversion`, `newsletter-form-engaged`. The form reports the first click into the email field, once per reader.
+- **metric**: `Metric::Conversion`, `newsletter-form-engaged`. We count the first click into the email field, once per reader.
 - **Primary**: visitors who clicked into the email field ÷ visitors who entered, "Viewed an mbox" on `conversion--newsletter-form-engaged`.
-- **Read with it**: visitors who clicked a story in Editor's Picks ÷ visitors who entered. This is the second column of the rule.
+- **Read with it**: visitors who clicked a story in Editor's Picks ÷ visitors who entered. We'll use this rate to check whether Editor's Picks loses too many clicks.
 - **Secondary**: completed sign-ups, directional only; Time on Site; Page Views per visit
-- **Among readers who reached each block**: **not available**. The framework counts one group of readers per activity. A second count was drafted on PR 1049 but needs its own ticket first.
-- **Guardrails**: a weekly sample ratio check, entries per Experience against 50/50, chi-square p > 0.01; an editorial spot check that both blocks sit well in each order
-- **Reporting audiences**: mobile and desktop, directional only. The test is powered for the full audience.
+- **Among readers who reached each block**: **not available**. The framework counts one group of readers per activity. We drafted a way to count each block on PR 1049, but it needs its own ticket first.
+- **Guardrails**: each week, we'll check entries per Experience against the expected 50/50 split, chi-square p > 0.01. We'll also have an editor check that both layouts look right on the page.
+- **Reporting audiences**: we'll look at mobile and desktop separately for trends, but the test is sized for the full audience.
 
-**Why not completed sign-ups.** That's the outcome we want, but we get about two a day. Proving a 20% lift would take over a million readers per Experience. Clicks into the field tell us whether position matters. If more readers reach for the form without signing up, changing its position alone may not be enough.
+**Why not completed sign-ups.** Ultimately, we want more subscriptions, but we only get about two a day. We'd need over a million readers per Experience to prove a 20% lift. For now, we can measure whether moving the form leads to more clicks into the email field. If those clicks don't turn into subscriptions, moving the form alone may not be enough.
 
 ## Sizing
 
 | Input | Value | Source |
 | --- | --- | --- |
-| Baseline, reaching for the form | not measured | The event doesn't exist yet; see the day-7 rule |
+| Baseline, clicks into the form | not measured | We don't have the event yet; see the day-7 rule |
 | Baseline, Editor's Picks clicks | 0.83% | Parse.ly, four weeks to 2026-11-25, from the PR 1049 brief |
-| Baseline, completed sign-ups | 0.04% | same |
-| Entrants per day, both Experiences | ~2,500 | same: 2,000 to 4,000 on stories with both blocks, less the one in six left out |
-| Relative MDE, pre-registered | 20% | decision. MDE is the smallest lift the test is built to prove |
+| Baseline, completed sign-ups | 0.04% | Parse.ly, same period, from the PR 1049 brief |
+| Entrants per day, both Experiences | ~2,500 | PR 1049 brief: 2,000 to 4,000 on stories with both blocks, minus the one in six we leave out |
+| Relative MDE, pre-registered | 20% | decision: the smallest lift we're sizing the test to detect |
 | Visitors per Experience needed | see below | two-proportion formula, α 0.05 two-sided, power 0.80 |
 | Calendar | at least two full weeks, stop at eight | decision |
 
-We don't measure clicks into the email field today, in Target or anywhere else, so we've sized the test for three possible rates:
+We don't measure clicks into the email field today, in Target or anywhere else. Until we know the real rate, here are three possible scenarios:
 
-| If today's rate is | A 20% lift is | Visitors per Experience | Run time |
+| If today's rate is | A 20% lift is | Visitors needed per Experience | How long we'll need |
 | --- | --- | --- | --- |
 | 1% | 1.2% | 42,700 | 5 weeks |
 | 2% | 2.4% | 21,100 | 3 weeks |
 | 3% | 3.6% | 13,900 | 2 weeks, the minimum |
 
-**Day-7 rule:** on day 7, we'll use the combined form rate to pick a row, without comparing the Experiences. Below about 0.6%, we can't prove a 20% lift in eight weeks, so the bar becomes 30%. The decision rule's 20% for the form then reads 30%.
+**Day-7 rule:** on day 7, we'll use the combined form rate to choose a row, without looking at which Experience is doing better. If the rate is below about 0.6%, we won't have enough readers to detect a 20% lift in eight weeks. We'll look for a 30% lift instead, and the form's threshold in the decision rule moves from 20% to 30%.
 
-Editor's Picks needs about 42,200 visitors per Experience to detect a 20% drop, so we should plan for five weeks either way.
+We'll still need about 42,200 visitors per Experience to detect a 20% drop in Editor's Picks clicks, so I'd plan for five weeks either way.
 
-**Not detectable at this traffic:** any change in completed sign-ups, or any lift under 20%. If the form rate is below about 0.3%, even a 30% lift can't be proven in eight weeks, and the test ends without a verdict. Declared up front.
+**Not detectable at this traffic:** changes in completed sign-ups, or lifts under 20%. If the form rate is below about 0.3%, even a 30% lift is out of reach in eight weeks, and we'll end the test without a verdict. We're setting these limits before launch.
 
 ## Traffic allocation
 
-50 / 50, per visitor. Returning visitors keep the same Experience.
+50 / 50, per visitor. Readers who come back see the same Experience.
 
 ## Threats to validity
 
-1. **The hold reaches every story.** Hiding both blocks until Target decides stops readers from seeing them move. Once the activity is live, this applies to every Editor's Picks and sign-up form on the site, including stories outside the test.
-2. **Switch-offs before 2026-09-11: not applicable.** There's no backfill, and editors can still take a story out on either block.
-3. **Reaching for the field isn't subscribing.** It's a stand-in. We'll also report completed sign-ups, but there are too few to draw conclusions.
-4. **Two things move at once.** Editor's Picks moves too, so we can't credit a win to the form's new position alone.
-5. **The result speaks for the normal layout only.** Sign-up-first stories are left out and may differ from the stories we test.
-6. **The traffic figures are borrowed** from the PR 1049 brief. We'll check them again before launch.
+1. **The hold reaches every story.** We hide both blocks while waiting for Target, so readers don't see them move. Once we activate the test, this affects every Editor's Picks and newsletter sign-up form on the site, even on stories we aren't testing.
+2. **Switch-offs before 2026-09-11: not applicable.** There's no backfill, and editors can still opt a story out on either block.
+3. **Reaching for the field isn't subscribing.** Clicking into the form is a sign of interest, not a completed subscription. We'll report both, but we don't have enough sign-ups to draw conclusions.
+4. **Two things move at once.** We're moving Editor's Picks as well as the form. If the new order works better, we won't know whether that's down to the form's position alone.
+5. **The result speaks for the normal layout only.** Stories that already have sign-up first are left out, and they may differ from the ones we're testing.
+6. **The traffic figures are borrowed** from the PR 1049 brief. I'll check them again before we launch.
 
 ## Review log
 
 | Date | Raised by | Point | Answer | Changed |
 | --- | --- | --- | --- | --- |
-| 2026-12-03 | Zach | Cover subscriptions, an Editor's Picks hypothesis, readers who reach each block, and what happens when the results split | I covered three: subscriptions, the Editor's Picks hypothesis and the split-result rule. I marked the fourth, the count of readers who reach each block, not available, with what it needs | Hypothesis, Goals, the decision rule |
-| 2026-12-09 | Alex | One bar, not 12% in one place and 20% in another | I set one bar, 20%, throughout | whole brief |
-| 2026-12-10 | Thara | The control isn't the same on every story: 4 of 24 already run sign-up first | I changed the enrollment rule: a story enters only when Editor's Picks comes first | "which stories take part" |
-| 2026-12-10 | Thara | Leave out sign-up-first stories, even though the framework has no setting for it? | Proposed: leave them out, so the control is the same on every page. Open until reviewers agree | |
-| 2026-12-10 | Thara | Build the count of readers who reach each block first, or go ahead without it? | Proposed: go ahead without it and give the count its own ticket. Open until reviewers agree | |
-| 2026-12-10 | Thara | Keep the sitewide hold, so readers in Experience B never see the blocks move? | Proposed: keep it, and check stories outside the test before activation. Open until reviewers agree | |
-| 2026-12-16 | Thara | What do we do if the Editor's Picks result is inconclusive when the test stops? | Proposed: treat it like a split result, so the newsroom reviews both numbers. Open until reviewers agree | |
+| 2026-12-03 | Zach | Cover subscriptions, an Editor's Picks hypothesis, readers who reach each block, and what to do if one metric improves while the other drops | I addressed three of these. The fourth, counting readers who reach each block, is marked not available, and I've explained what it needs | Hypothesis, Goals, the decision rule |
+| 2026-12-09 | Alex | Use one threshold, not 12% in one place and 20% in another | I set the threshold at 20% throughout | whole brief |
+| 2026-12-10 | Thara | The control isn't consistent across stories: 4 of 24 already have sign-up first | I changed the enrollment rule to include only stories with Editor's Picks first | "which stories take part" |
+| 2026-12-10 | Thara | Should we leave out sign-up-first stories, even though the framework has no setting for it? | I recommend leaving them out, so every reader in the control sees the same order. Open until reviewers agree | |
+| 2026-12-10 | Thara | Do we need to count readers who reach each block before running the test? | I'd run the test without it and track that work in a separate ticket. Open until reviewers agree | |
+| 2026-12-10 | Thara | Should we keep the sitewide hold, so readers in Experience B don't see the blocks move? | I'd keep it and check stories outside the test before activation. Open until reviewers agree | |
+| 2026-12-16 | Thara | What if the Editor's Picks result is still inconclusive when the test ends? | I'd treat it like a split result and have the newsroom review both numbers. Open until reviewers agree | |
 
 **Approved as solid by:** not yet approved.
 
 ## Target
 
-Nothing has been created or changed in Adobe Target.
+I haven't created or changed anything in Adobe Target yet.
 
 - **path taken**: not started
 - **location (mbox)**: `editors-picks--placement`
-- **audience**: "activities.editors-picks-newsletter-swap is present", to create
-- **activity**: to create, in saved state
-- **offers**: none (experience-id shape)
-- **priority**: to set
+- **audience**: "activities.editors-picks-newsletter-swap is present", still to create
+- **activity**: we'll create it and leave it in saved state
+- **offers**: none needed for the experience-id shape
+- **priority**: we'll set this during the build
 - **checklist**: not started
-- **collisions re-checked**: at the Target build
+- **collisions re-checked**: we'll check again during the Target build
 
 ## Verification
 
