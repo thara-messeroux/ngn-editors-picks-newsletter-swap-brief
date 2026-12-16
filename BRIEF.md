@@ -59,17 +59,19 @@ Scroll figures: Microsoft Clarity, 7 to 20 November 2026, 52,869 mobile story vi
 
 ## Collisions
 
+Before we build, I checked whether any other activity changes these blocks. "none" means I completed the check and found no conflicts. "none found" means I found no conflicts so far, but still need to confirm.
+
 | Check | How | Result | Checked |
 | --- | --- | --- | --- |
-| Slug / name | I checked repo `SLUG` constants on `trunk`, the 35 open PRs and the names of Target's 62 activities. PR 1049 was the first attempt at this test. It closed without merging | none | 2026-12-16; Target list 2026-12-10 |
-| Aspect at `editors-picks` and `newsletter-signup` | I checked the four registered activities. Only RFY uses `editors-picks`, and it holds Content + Copy | none | 2026-12-16 |
-| Location `editors-picks--placement` | I checked the activity names and statuses in Target. The last test here, 353400, has been inactive since 2026-11-23. I haven't opened each activity's location, so we'll do that during the Target build | none found | 2026-12-10 |
-| Nested placement | Neither block sits inside the other on the live monarch story. Both are direct children of the story body | none | 2026-12-10 |
-| Page, outside the framework | Six activities are live in Target. None is named for either block. I can't see their selectors from outside, so Zach will confirm | none found | 2026-12-10 |
+| Slug / name | I found no matching names in the repo's `SLUG` constants on `trunk`, the 35 open PRs or Target's 62 activities. PR 1049 was our first attempt at this test and closed without merging | none | 2026-12-16; Target list 2026-12-10 |
+| Aspect at `editors-picks` and `newsletter-signup` | Of the four registered activities, only RFY uses `editors-picks`. It controls which stories appear (Content + Copy), not where the block sits | none | 2026-12-16 |
+| Location `editors-picks--placement` | I found no live activity here based on the names in Target. The last test, 353400, has been inactive since 2026-11-23. I'll check each activity's location during the Target build | none found | 2026-12-10 |
+| Nested placement | On the live monarch story, both blocks sit directly within the story body. Neither sits inside the other | none | 2026-12-10 |
+| Page, outside the framework | Six activities are live in Target, and none is named for either block. I can't see which parts of the page they affect, so Zach will confirm | none found | 2026-12-10 |
 
-**Other aspects of this placement:** `recommended-for-you` (RFY), Experience Targeting activity 351649, holds Content + Copy. It provides the same stories for Editor's Picks in both Experiences. We're just moving the list.
+**Other aspects of this placement:** `recommended-for-you` (RFY), Experience Targeting activity 351649, holds Content + Copy. It determines which stories appear in Editor's Picks. Both Experiences will show the same stories, just in a different position.
 
-RFY counts readers when the list comes into view. Since we're moving it further down in Experience B, we'll treat its results as directional while this test runs.
+RFY counts readers when Editor's Picks comes into view. Fewer readers will reach the list when we move it further down in Experience B, so we'll use RFY's results as a general guide rather than a firm conclusion while this test runs.
 
 ## Measurement
 
