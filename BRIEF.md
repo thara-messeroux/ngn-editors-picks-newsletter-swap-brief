@@ -105,7 +105,7 @@ We'll keep these IDs in this order in Target: `experience.id` 0, 1.
 
 ## Sizing
 
-**In short:** plan for five weeks. We'll run the test for at least two full weeks and stop at eight.
+**In short:** plan for five weeks. We'll run the test for at least two full weeks and stop at eight weeks.
 
 | Input | Value | Source |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ We'll keep these IDs in this order in Target: `experience.id` 0, 1.
 | Entrants per day, both Experiences | ~2,500 | PR 1049 brief: 2,000 to 4,000 on stories with both blocks, minus the one in six we leave out |
 | Relative MDE, pre-registered | 20% | decision: the smallest lift we plan to detect |
 | Visitors per Experience needed | see below | two-proportion formula, α 0.05 two-sided, power 0.80 |
-| Calendar | at least two full weeks, stop at eight | decision |
+| Calendar | at least two full weeks, stop at eight weeks | decision |
 
 We don't track clicks into the email field yet, so we don't know exactly how long the test will take. The lower the click rate, the more readers we'll need.
 
