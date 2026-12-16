@@ -28,9 +28,9 @@
 
 ## Hypothesis
 
-The form sits a median 86% of the way down a story. Only 28.6% of mobile readers scroll that far. Move it up to where Editor's Picks sits, and we expect more readers to click into it.
+The form sits a median 86% of the way down a story. Only 28.6% of mobile readers scroll that far. We believe moving it up to where Editor's Picks sits will cause more readers to click into it.
 
-We're looking for a 20% relative lift in clicks into the email field at 95% confidence, once we reach the pre-registered sample.
+We'll know this is true when clicks into the email field show a 20% relative lift at 95% confidence, once we reach the pre-registered sample.
 
 Editor's Picks should lose some clicks, because fewer readers will see the list near the end of the story. The rule above sets how much of a drop we'll accept.
 
@@ -61,8 +61,8 @@ Scroll figures: Microsoft Clarity, 7 to 20 November 2026, 52,869 mobile story vi
 
 | Check | How | Result | Checked |
 | --- | --- | --- | --- |
-| Slug / name | Checked repo `SLUG` constants on develop, the 31 open PRs and Target's 62 activities by name. Closed PR 1049 was the first attempt at this test and never merged | none | 2026-12-10 |
-| Aspect at `editors-picks` and `newsletter-signup` | Checked the four registered activities. Only RFY uses `editors-picks`, and it holds Content + Copy | none | 2026-12-10 |
+| Slug / name | Checked repo `SLUG` constants on `trunk`, the 35 open PRs and Target's 62 activities by name. Closed PR 1049 was the first attempt at this test and never merged | none | 2026-12-16; Target list 2026-12-10 |
+| Aspect at `editors-picks` and `newsletter-signup` | Checked the four registered activities. Only RFY uses `editors-picks`, and it holds Content + Copy | none | 2026-12-16 |
 | Location `editors-picks--placement` | Checked Target's Activities list by name and status. The last test here, 353400, has been inactive since 2026-11-23. Each activity's own location wasn't opened, so we'll repeat this check during the Target build | none found | 2026-12-10 |
 | Nested placement | On the live monarch story, both blocks are direct children of the story body | none | 2026-12-10 |
 | Page, outside the framework | Six activities are live in Target. None is named for either block. Their selectors can't be read from outside, so Zach will confirm | none found | 2026-12-10 |
@@ -125,7 +125,7 @@ We don't measure clicks into the email field today, in Target or anywhere else, 
 
 Editor's Picks needs about 42,200 visitors per Experience to detect a 20% drop, so we should plan for five weeks either way.
 
-**Not detectable at this traffic:** any change in completed sign-ups, or any lift under 20%. Declared up front.
+**Not detectable at this traffic:** any change in completed sign-ups, or any lift under 20%. If the form rate is below about 0.3%, even a 30% lift can't be proven in eight weeks, and the test ends without a verdict. Declared up front.
 
 ## Traffic allocation
 
