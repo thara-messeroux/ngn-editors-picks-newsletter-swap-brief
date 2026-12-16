@@ -105,7 +105,7 @@ We'll keep these IDs in this order in Target: `experience.id` 0, 1.
 
 ## Sizing
 
-**In short:** plan for five weeks. We'll run the test for at least two full weeks and stop at eight weeks.
+**In short:** plan for five weeks to detect a 20% drop in Editor's Picks clicks. We'll run at least two full weeks to capture weekday and weekend reading patterns. We'll stop at eight weeks because novelty wears off, outside events can affect results, and other tests have to wait.
 
 | Input | Value | Source |
 | --- | --- | --- |
