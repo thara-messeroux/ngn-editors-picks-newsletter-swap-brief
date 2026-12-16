@@ -144,9 +144,9 @@ Editor's Picks needs about 42,200 visitors per Experience to detect a 20% drop, 
 
 | Date | Raised by | Point | Answer | Changed |
 | --- | --- | --- | --- | --- |
-| 2026-12-03 | Zach | Cover subscriptions, an Editor's Picks hypothesis, readers who reach each block, and what happens when the results split | Three are covered. The count of readers who reach each block is marked not available, with what it needs | Hypothesis, Goals, the decision rule |
-| 2026-12-09 | Alex | One bar, not 12% in one place and 20% in another | 20% throughout | whole brief |
-| 2026-12-10 | Thara | The control isn't the same on every story: 4 of 24 already run sign-up first | A story enters only when Editor's Picks comes first | "which stories take part" |
+| 2026-12-03 | Zach | Cover subscriptions, an Editor's Picks hypothesis, readers who reach each block, and what happens when the results split | I covered three: subscriptions, the Editor's Picks hypothesis and the split-result rule. I marked the fourth, the count of readers who reach each block, not available, with what it needs | Hypothesis, Goals, the decision rule |
+| 2026-12-09 | Alex | One bar, not 12% in one place and 20% in another | I set one bar, 20%, throughout | whole brief |
+| 2026-12-10 | Thara | The control isn't the same on every story: 4 of 24 already run sign-up first | I changed the enrollment rule: a story enters only when Editor's Picks comes first | "which stories take part" |
 | 2026-12-10 | Thara | Leave out sign-up-first stories, even though the framework has no setting for it? | Proposed: leave them out, so the control is the same on every page. Open until reviewers agree | |
 | 2026-12-10 | Thara | Build the count of readers who reach each block first, or go ahead without it? | Proposed: go ahead without it and give the count its own ticket. Open until reviewers agree | |
 | 2026-12-10 | Thara | Keep the sitewide hold, so readers in Experience B never see the blocks move? | Proposed: keep it, and check stories outside the test before activation. Open until reviewers agree | |
