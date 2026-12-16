@@ -137,12 +137,12 @@ Either way, we'll need five weeks for Editor's Picks. Detecting a 20% drop in it
 
 ## Threats to validity
 
-1. **The hold reaches every story.** We hide both blocks while waiting for Target, so readers don't see them move. Once we activate the test, this affects every Editor's Picks and newsletter sign-up form on the site, even on stories we aren't testing.
-2. **Switch-offs before 2026-09-11: not applicable.** There's no backfill, and editors can still opt a story out on either block.
-3. **Reaching for the field isn't subscribing.** Clicking into the form is a sign of interest, not a completed subscription. We'll report both, but we don't have enough sign-ups to draw conclusions.
-4. **Two things move at once.** We're moving Editor's Picks as well as the form. If the new order works better, we won't know whether that's down to the form's position alone.
-5. **The result speaks for the normal layout only.** Stories that already have sign-up first are left out, and they may differ from the ones we're testing.
-6. **The traffic figures are borrowed** from the PR 1049 brief. I'll check them again before we launch.
+1. **The wait affects every story.** Both blocks stay hidden briefly while Target decides, so readers don't see them move. Once the test is on, this applies to all stories with these blocks, even those outside the test.
+2. **Switch-offs before 2026-09-11: not applicable.** This test has no backfill. Editors can still exclude a story from either block.
+3. **Clicking isn't subscribing.** Clicking into the email field shows interest, not a completed sign-up. We'll report both, but we have too few sign-ups to draw conclusions.
+4. **Both blocks move.** If the new order performs better, we can't tell whether moving the form or Editor's Picks made the difference.
+5. **The results apply to the usual layout.** We exclude stories that already have sign-up first. Readers may behave differently on those stories.
+6. **The traffic figures are borrowed.** They come from the PR 1049 brief. I'll check them again before launch.
 
 ## Review log
 
