@@ -121,7 +121,7 @@ We don't measure clicks into the email field today, in Target or anywhere else. 
 | 2% | 2.4% | 21,100 | 3 weeks |
 | 3% | 3.6% | 13,900 | 2 weeks, the minimum |
 
-**Day-7 rule:** on day 7, we'll use the combined form rate to choose a row, without looking at which Experience is doing better. If the rate is below about 0.6%, we won't have enough readers to detect a 20% lift in eight weeks. We'll look for a 30% lift instead, and the form's threshold in the decision rule moves from 20% to 30%.
+**Day-7 rule:** we don't measure clicks into the email field yet, so we don't know how long we'll need to run the test. After the first week, we'll look at the click rate across both Experiences combined, without checking which one is ahead. We'll use the closest row in the table to decide how long to run. If fewer than about 0.6% of readers click into the field, eight weeks won't be enough to detect a 20% lift. We'll look for a 30% lift instead and update the form's threshold in the decision rule to 30%.
 
 We'll still need about 42,200 visitors per Experience to detect a 20% drop in Editor's Picks clicks, so I'd plan for five weeks either way.
 
