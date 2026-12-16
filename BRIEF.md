@@ -28,11 +28,11 @@ We'll only count an increase if it meets the 95% confidence threshold.
 
 ## Hypothesis
 
-The form sits a median 86% of the way down a story, but only 28.6% of mobile readers scroll that far. I expect more readers to click into the form if we move it to where Editor's Picks sits today.
+On the median story, the form sits 86% of the way down the page, but only 28.6% of mobile readers scroll that far.
 
-Once we reach our pre-registered sample, we'll look for a 20% relative lift in clicks into the email field at 95% confidence.
+We believe more readers will click into the form if we move it to where Editor's Picks sits today. We'll know this is true when the rate of clicks into the email field is at least 20% higher than with today's order, at 95% confidence. We'll need to reach the reader count we set before launch.
 
-I expect Editor's Picks to get fewer clicks, because fewer readers will see it near the end of the story. The decision rule accounts for that.
+We believe Editor's Picks will get fewer clicks because fewer readers will scroll far enough to see it. The decision rule above sets how much of a drop we'll accept.
 
 Scroll figures: Microsoft Clarity, 7 to 20 November 2026, 52,869 mobile story views.
 
