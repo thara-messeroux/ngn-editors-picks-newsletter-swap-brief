@@ -105,17 +105,19 @@ We'll keep these IDs in this order in Target: `experience.id` 0, 1.
 
 ## Sizing
 
+**In short:** plan for five weeks. We'll run the test for at least two full weeks and stop at eight.
+
 | Input | Value | Source |
 | --- | --- | --- |
-| Baseline, clicks into the form | not measured | We don't have the event yet; see the day-7 rule |
+| Baseline, clicks into the form | not measured | We don't track this yet; see the day-7 rule |
 | Baseline, Editor's Picks clicks | 0.83% | Parse.ly, four weeks to 2026-11-25, from the PR 1049 brief |
 | Baseline, completed sign-ups | 0.04% | Parse.ly, same period, from the PR 1049 brief |
 | Entrants per day, both Experiences | ~2,500 | PR 1049 brief: 2,000 to 4,000 on stories with both blocks, minus the one in six we leave out |
-| Relative MDE, pre-registered | 20% | decision: the smallest lift we're sizing the test to detect |
+| Relative MDE, pre-registered | 20% | decision: the smallest lift we plan to detect |
 | Visitors per Experience needed | see below | two-proportion formula, α 0.05 two-sided, power 0.80 |
 | Calendar | at least two full weeks, stop at eight | decision |
 
-We don't measure clicks into the email field today, in Target or anywhere else. Until we know the real rate, here are three possible scenarios:
+We don't track clicks into the email field yet, so we don't know exactly how long the test will take. The lower the click rate, the more readers we'll need.
 
 | If today's rate is | A 20% lift is | Visitors needed per Experience | How long we'll need |
 | --- | --- | --- | --- |
@@ -123,11 +125,11 @@ We don't measure clicks into the email field today, in Target or anywhere else. 
 | 2% | 2.4% | 21,100 | 3 weeks |
 | 3% | 3.6% | 13,900 | 2 weeks, the minimum |
 
-**Day-7 rule:** we don't measure clicks into the email field yet, so we don't know how long we'll need to run the test. After the first week, we'll look at the click rate across both Experiences combined, without checking which one is ahead. We'll use the closest row in the table to decide how long to run. If fewer than about 0.6% of readers click into the field, eight weeks won't be enough to detect a 20% lift. We'll look for a 30% lift instead and update the form's threshold in the decision rule to 30%.
+**Day-7 rule:** after the first week, we'll check the click rate across both Experiences combined. We don't look at which one is winning. We'll use the closest row in the table to decide how long to run. If the rate is below about 0.6%, eight weeks won't be enough to detect a 20% lift. We'll aim for a 30% lift instead and update the form's threshold in the decision rule to 30%.
 
-We'll still need about 42,200 visitors per Experience to detect a 20% drop in Editor's Picks clicks, so I'd plan for five weeks either way.
+Either way, we'll need five weeks for Editor's Picks. Detecting a 20% drop in its clicks requires about 42,200 readers per Experience.
 
-**Not detectable at this traffic:** changes in completed sign-ups, or lifts under 20%. If the form rate is below about 0.3%, even a 30% lift is out of reach in eight weeks, and we'll end the test without a verdict. We're setting these limits before launch.
+**Not detectable at this traffic:** changes in completed sign-ups or lifts below 20%. If the form's click rate is below about 0.3%, we won't be able to detect even a 30% lift in eight weeks. We'll end the test without a verdict. We're setting these limits before launch.
 
 ## Traffic allocation
 
