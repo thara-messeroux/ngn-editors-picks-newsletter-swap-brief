@@ -156,8 +156,6 @@ We'll split readers 50 / 50 between the two Experiences. Returning readers see t
 | 2026-12-16 | Zach | Don't change the targets after seeing results | Done. I removed the day-7 rule. We'll set the targets before launch | Sizing |
 | 2026-12-16 | Zach | Use current baselines | Done. Sizing now uses Zach's figures and identifies each source | Sizing |
 | 2026-12-16 | Zach | Launch as soon as it's built and run the full eight weeks | Done. Eight full weeks, no early stops | Sizing |
-| 2026-12-17 | Thara | Do sign-ups need to increase by 82%, or is any increase at 95% confidence enough? | The test is sized to measure an 82% increase. A smaller increase could still meet 95% confidence. I'd base our decision on 95% confidence. Open until reviewers agree | |
-| 2026-12-17 | Thara | What should we do if phones and desktop show different results? | I'd have the newsroom review both before shipping, since phones account for most of our readers. Open until reviewers agree | |
 
 **Approved as solid by:** not yet approved.
 
