@@ -118,7 +118,7 @@ We'll use these IDs to match each order in Target: `experience.id` 0, 1.
 | Baseline, Editor's Picks clicks among readers who see it | about 2% | pulled by Zach, shared 2026-12-16 |
 | Entrants per day, both Experiences | ~2,100 | Zach's estimate: stories get about 4,500 readers a day. On the 150 most-read pages, 47% of readers were on stories with both blocks in the usual order. These pages account for about half of story traffic |
 | Visitors per Experience | 58,800 | 2,100 a day for 56 days, split in two |
-| Relative MDE, pre-registered | 82% for sign-ups, 18% for Editor's Picks clicks | two-proportion formula, ? 0.05 two-sided, power 0.80, using the figures above. I re-ran it and got 81.7% and 18.7% |
+| Relative MDE, pre-registered | 82% for sign-ups, 18% for Editor's Picks clicks | two-proportion formula, α 0.05 two-sided, power 0.80, using the figures above. I re-ran it and got 81.7% and 18.7% |
 | Calendar | eight full weeks, no early stop | decision: the targets are based on eight weeks of readers |
 
 Why is the sign-up target so high? We only get two or three sign-ups a day. A 20% increase would mean about half an extra sign-up a day. Our daily numbers already vary more than that. It's like flipping a coin ten times to find out whether it's slightly weighted.
