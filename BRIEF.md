@@ -12,29 +12,31 @@
 
 ## The question, and the decision it informs
 
-**Question.** Will more readers click into the newsletter form if we move it above Editor's Picks on stories with both blocks?
+**Question.** Will more readers subscribe to the newsletter if we move the form above Editor's Picks on stories with both blocks?
 
-**Decision.** Here's how we'll decide which order to keep:
+**Decision.** After eight full weeks, we'll use this rule to decide which order to keep:
 
-| Clicks into the email field | Editor's Picks clicks | What we'll do |
+| Completed sign-ups | Editor's Picks clicks | What we'll do |
 | --- | --- | --- |
-| Up 20% or more | Not down more than 20% | Make sign-up first the standard order |
-| Up 20% or more | Down more than 20% | Let the newsroom review both results before deciding whether to ship |
-| Not up 20% | Either way | Keep today's order |
+| Up 82% or more | Not down 18% or more | Make sign-up first the standard order |
+| Up 82% or more | Down 18% or more | Have the newsroom review both results before deciding whether to ship |
+| Not up 82% | Either way | Keep today's order |
 
-An increase only counts if we can show it at 95% confidence.
+These numbers come from how many readers we expect over eight weeks. They're the smallest changes we can reliably measure. Smaller changes are harder to distinguish from chance. A change only counts if we can show it at 95% confidence.
 
-**What it will not answer.** We won't know whether another position or combining the blocks would work better. We also have too few newsletter sign-ups to reliably measure a change.
+We'll look at phones and desktop separately and together. If the results differ in opposite directions, the newsroom will review both before we ship.
+
+**What it will not answer.** We won't know whether another position or combining the blocks would work better. An improvement below 82% may be too small to prove. In that case, we'll end without a verdict.
 
 ## Hypothesis
 
 The form's typical position (median) is 86% down the page. Only 28.6% of mobile readers scroll that far.
 
-We believe moving the form up to where Editor's Picks sits today will encourage more readers to click into it.
+We believe moving the form up to where Editor's Picks sits today will encourage more readers to subscribe.
 
-We'll know this is true when the rate of clicks into the email field is at least 20% higher than with today's order, at 95% confidence. We'll need to reach the reader count we set before launch.
+We'll know this is true when the sign-up rate is at least 82% higher than with today's order. We'll measure this at 95% confidence after eight full weeks.
 
-We believe Editor's Picks will get fewer clicks because fewer readers will scroll far enough to see it. The decision rule above sets how much of a decrease we'll accept.
+We believe Editor's Picks will get fewer clicks overall because fewer readers will scroll far enough to see it. Those who reach it may be more or less likely to click. That's why we'll measure both.
 
 Scroll figures: Microsoft Clarity, 7 to 20 November 2026, 52,869 mobile story views.
 
@@ -95,45 +97,33 @@ We'll use these IDs to match each order in Target: `experience.id` 0, 1.
 
 ## Goals
 
-- **metric**: `Metric::Conversion`, `newsletter-form-engaged`. We count the first click into the email field, once per reader.
-- **Primary**: the share of test visitors who click into the email field. In Target, this is "Viewed an mbox" on `conversion--newsletter-form-engaged`.
-- **Read with it**: the share of test visitors who click a story in Editor's Picks. This tells us how Editor's Picks performs in the new order.
-- **Secondary**: completed sign-ups, for general trends only; Time on Site; Page Views per visit
-- **Among readers who reached each block**: **not available**. We can count everyone in the test, but not how many reach each block. We drafted a way to do this on PR 1049. It needs its own ticket.
-- **Guardrails**: each week, we'll make sure readers are split evenly between Experiences (50/50, chi-square p > 0.01). An editor will also check that both layouts look right.
-- **Reporting audiences**: we'll report mobile and desktop trends separately. The results are designed to be reliable across all readers combined.
+- **metric**: `Metric::Conversion`. We count completed newsletter sign-ups, once per reader. The page reports each successful submission to Target. We'll set the event name during the build.
+- **Primary**: the percentage of test visitors who subscribe. This is our main measure because we want more subscribers.
+- **Read with it**: the percentage of test visitors who click a story in Editor's Picks. This helps us understand how the new order affects story clicks.
+- **Among readers who reached each block**: we'll measure how often readers subscribe after seeing the form and how often they click after seeing Editor's Picks. This helps explain the overall results but doesn't determine whether we ship. The page will report each block when it first comes into view. The framework already has a came-into-view signal and a way to report named events. I'll confirm in the build that they work together.
+- **Secondary**: clicks into the email field, as an early sign of interest only; Time on Site; Page Views per visit
+- **Guardrails**: each week, we'll check that readers are evenly split between Experiences (50/50, chi-square p > 0.01). An editor will also check that both layouts look right.
+- **Reporting audiences**: phones and desktop, separately and together. An earlier Editor's Picks test showed fewer clicks on phones and more on desktop. Looking only at the overall result could hide that difference.
 
-**Why not completed sign-ups.** More subscriptions are our goal, but we only get about two a day. We'd need over a million readers per Experience to show a 20% increase. For now, we'll measure whether more readers click into the form. If those clicks don't lead to more subscriptions, moving the form alone may not be enough.
+**Why two kinds of numbers.** Here's a made-up example. When Editor's Picks sits in the middle, 100 readers see it and 20 click. At the end, only 30 see it, but 15 click. Total clicks go from 20 to 15, even though the readers who see it are more likely to click: 50% against 20%. The overall results help us decide whether to ship. The other numbers help us understand why.
 
 ## Sizing
 
-**In short:** plan for five weeks to see whether Editor's Picks keeps its clicks. We'll run at least two full weeks to include weekday and weekend readers. We'll stop by eight weeks. After that, readers get used to the new layout, and outside events can affect the results. Stopping also makes room for the next test.
+**In short:** we'll launch as soon as it's built and run for eight full weeks. No early stops or changes to the targets. The targets were worked out for eight weeks of readers, so stopping sooner would give us a result we couldn't trust.
 
 | Input | Value | Source |
 | --- | --- | --- |
-| Baseline, clicks into the form | not measured | We don't track this yet; see the day-7 rule |
-| Baseline, Editor's Picks clicks | 0.83% | Parse.ly, four weeks to 2026-11-25, from the PR 1049 brief |
-| Baseline, completed sign-ups | 0.04% | Parse.ly, same period, from the PR 1049 brief |
-| Entrants per day, both Experiences | ~2,500 | PR 1049 brief: 2,000 to 4,000 on stories with both blocks, minus the one in six we leave out |
-| Relative MDE, pre-registered | 20% | decision: the smallest increase we plan to measure |
-| Visitors per Experience needed | see below | two-proportion formula for comparing rates, α 0.05 two-sided, power 0.80 |
-| Calendar | at least two full weeks, stop at eight weeks | decision |
+| Baseline, completed sign-ups | 0.056% | 76 readers out of about 135,000 in 30 days; pulled by Zach, shared 2026-12-16 |
+| Baseline, Editor's Picks clicks per reader | 0.83% | Parse.ly, four weeks to 2026-11-25, from the PR 1049 brief; to confirm against Zach's pull |
+| Baseline, Editor's Picks clicks among readers who see it | about 2% | pulled by Zach, shared 2026-12-16 |
+| Entrants per day, both Experiences | ~2,100 | Zach's estimate: stories get about 4,500 readers a day. On the 150 most-read pages, 47% of readers were on stories with both blocks in the usual order. These pages account for about half of story traffic |
+| Visitors per Experience | 58,800 | 2,100 a day for 56 days, split in two |
+| Relative MDE, pre-registered | 82% for sign-ups, 18% for Editor's Picks clicks | two-proportion formula, ? 0.05 two-sided, power 0.80, using the figures above. I re-ran it and got 81.7% and 18.7% |
+| Calendar | eight full weeks, no early stop | decision: the targets are based on eight weeks of readers |
 
-We don't track email field clicks yet. The fewer readers who click, the more readers we'll need in the test.
+Why is the sign-up target so high? We only get two or three sign-ups a day. A 20% increase would mean about half an extra sign-up a day. Our daily numbers already vary more than that. It's like flipping a coin ten times to find out whether it's slightly weighted.
 
-| If today's rate is | A 20% lift is | Visitors needed per Experience | How long we'll need |
-| --- | --- | --- | --- |
-| 1% | 1.2% | 42,700 | 5 weeks |
-| 2% | 2.4% | 21,100 | 3 weeks |
-| 3% | 3.6% | 13,900 | 2 weeks, the minimum |
-
-**Day-7 rule:** after the first week, we'll check the click rate for both Experiences combined. We don't look at which one is winning. We'll pick the closest row above to decide how long to run.
-
-If the rate is below about 0.6%, eight weeks won't be enough to reliably measure a 20% increase. We'll look for a 30% increase instead. The form's threshold in the decision rule will also change to 30%.
-
-Either way, Editor's Picks needs five weeks. With about 42,200 readers per Experience, we'll know whether it keeps its clicks, to within 20%.
-
-**Not detectable at this traffic:** changes in completed sign-ups or increases below 20%. If fewer than about 0.3% of readers click into the form, even eight weeks won't be enough to measure a 30% increase. We'll end the test without a verdict. We're setting these limits before launch.
+**Not detectable at this traffic:** increases in sign-ups below 82% or changes in Editor's Picks clicks below 18%. Smaller changes may leave us without a clear answer. We're setting these limits before launch.
 
 ## Traffic allocation
 
@@ -142,23 +132,32 @@ We'll split readers 50 / 50 between the two Experiences. Returning readers see t
 ## Threats to validity
 
 1. **The wait affects every story.** Both blocks stay hidden briefly while Target decides, so readers don't see them move. Once the test is on, this applies to all stories with these blocks, even those outside the test.
-2. **Switch-offs before 2026-09-11: not applicable.** We aren't adding older stories through a backfill. Editors can still exclude a story from either block.
-3. **Clicking isn't subscribing.** Clicking into the email field shows interest, not a completed sign-up. We'll report both, but there are too few sign-ups to draw conclusions.
-4. **Both blocks move.** If the new order works better, we can't give all the credit to the form's new position.
+2. **Switch-offs before 2026-09-11: not applicable.** This test has no backfill. Editors can still exclude a story from either block.
+3. **Sign-ups are rare.** We only get two or three a day, so we can reliably measure only a large increase. A smaller improvement may go unnoticed.
+4. **Both blocks move.** If the new order works better, we won't know whether the form's new position alone made the difference.
 5. **The results apply to the usual layout.** We exclude stories that already have sign-up first. Readers may behave differently on those stories.
-6. **The traffic figures are borrowed.** They come from the PR 1049 brief. I'll check them again before launch.
+6. **The reader count is an estimate.** It comes from the 150 most-read pages, which account for about half of story traffic. If fewer readers enter the test than expected, smaller changes will be harder to measure.
+7. **Phones and desktop may disagree.** This happened in the earlier Editor's Picks test, when phones accounted for 59% of readers. We'll look at each separately.
 
 ## Review log
 
 | Date | Raised by | Point | Answer | Changed |
 | --- | --- | --- | --- | --- |
-| 2026-12-03 | Zach | Cover subscriptions, an Editor's Picks hypothesis, readers who reach each block, and what to do if one result improves while the other declines | I addressed three. The fourth, counting readers who reach each block, is marked not available and explained in Goals | Hypothesis, Goals, the decision rule |
-| 2026-12-09 | Alex | Use one threshold, not 12% in one place and 20% in another | I set the threshold at 20% throughout | whole brief |
-| 2026-12-10 | Thara | Stories don't all start with the same order: 4 of 24 already have sign-up first | I changed the rule so only stories with Editor's Picks first qualify | "which stories take part" |
+| 2026-12-03 | Zach | Cover subscriptions, an Editor's Picks hypothesis, readers who reach each block, and what to do if one result improves while the other declines | I addressed three of these. Counting readers who reach each block was marked not available. Updated 2026-12-16: we'll include it in this build | Hypothesis, Goals, the decision rule |
+| 2026-12-09 | Alex | Use one threshold, not 12% in one place and 20% in another | I set the threshold at 20% throughout. Replaced on 2026-12-17 with targets calculated from the formula | whole brief |
+| 2026-12-10 | Thara | Stories don't all start with the same order: 4 of 24 already have sign-up first | I changed the rule to include only stories with Editor's Picks first | "which stories take part" |
 | 2026-12-10 | Thara | Should we exclude sign-up-first stories even though the framework has no setting for it? | I'd exclude them so every control story starts with the same order. Open until reviewers agree | |
-| 2026-12-10 | Thara | Should we count readers who reach each block before running the test? | I'd run the test without it and create a separate ticket for that work. Open until reviewers agree | |
+| 2026-12-10 | Thara | Should we count readers who reach each block before running the test? | I'd planned to run without it. Settled on 2026-12-16: we'll include it in this build | |
 | 2026-12-10 | Thara | Should we hide both blocks while Target decides, even outside the test? | I'd keep the short wait and check stories outside the test before launch. Open until reviewers agree | |
 | 2026-12-16 | Thara | What if we can't tell how well Editor's Picks performed when the test ends? | I'd have the newsroom review both results before deciding whether to ship. Open until reviewers agree | |
+| 2026-12-16 | Zach | Use completed sign-ups to make the decision, not clicks into the email field | Done. Completed sign-ups are the main measure. Field clicks remain an early sign of interest | Question, Hypothesis, Goals |
+| 2026-12-16 | Zach | Replace the 20% target with targets calculated from the formula | Done. We're using 82% for sign-ups and 18% for Editor's Picks clicks. I re-ran the formula and got 81.7% and 18.7% | the decision rule, Sizing |
+| 2026-12-16 | Zach | Count readers who reach each block | Done. We'll measure results across all test readers and among those who see each block. The overall results decide whether we ship | Goals |
+| 2026-12-16 | Zach | Don't change the targets after seeing results | Done. I removed the day-7 rule. We'll set the targets before launch | Sizing |
+| 2026-12-16 | Zach | Use current baselines | Done. Sizing now uses Zach's figures and identifies each source | Sizing |
+| 2026-12-16 | Zach | Launch as soon as it's built and run the full eight weeks | Done. Eight full weeks, no early stops | Sizing |
+| 2026-12-17 | Thara | Do sign-ups need to increase by 82%, or is any increase at 95% confidence enough? | The test is sized to measure an 82% increase. A smaller increase could still meet 95% confidence. I'd base our decision on 95% confidence. Open until reviewers agree | |
+| 2026-12-17 | Thara | What should we do if phones and desktop show different results? | I'd have the newsroom review both before shipping, since phones account for most of our readers. Open until reviewers agree | |
 
 **Approved as solid by:** not yet approved.
 
