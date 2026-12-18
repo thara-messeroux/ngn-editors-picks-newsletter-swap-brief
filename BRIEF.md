@@ -49,7 +49,7 @@ Scroll figures: Microsoft Clarity, 7 to 20 November 2026, 52,869 mobile story vi
 - **backfill**: not applicable (by placement). We don't need to add older stories manually.
 - **editor opt-out**: editors can exclude a story by turning off **Run Target activities here** on either block.
 - **which stories take part**: stories with both blocks and Editor's Picks first. I checked 24 live stories from the homepage: 19 have Editor's Picks first, 4 have sign-up first, and 1 has Editor's Picks only. Leaving out roughly one story in six gives us a consistent starting layout.
-- **order condition**: **not available** as a framework setting. We'll check the order when the activity runs.
+- **order condition**: **not available** as a framework setting. The server checks the order as the story renders. If sign-up comes before Editor's Picks, the sign-up block won't print a test marker. The story stays out of the test, and its readers aren't counted.
 
 ## Placement and aspects
 
@@ -97,7 +97,7 @@ We'll use these IDs to match each order in Target: `experience.id` 0, 1.
 
 ## Goals
 
-- **metric**: `Metric::Conversion`. We count completed newsletter sign-ups, once per reader. The page reports each successful submission to Target. We'll set the event name during the build.
+- **metric**: `Metric::Conversion`. We count completed sign-ups from this block only, once per reader. Sign-ups elsewhere, including the footer, don't count. The page reports each successful submission to Target. We'll set the event name during the build.
 - **Primary**: the percentage of test visitors who subscribe. This is our main measure because we want more subscribers.
 - **Read with it**: the percentage of test visitors who click a story in Editor's Picks. This helps us understand how the new order affects story clicks.
 - **Among readers who reached each block**: we'll measure how often readers subscribe after seeing the form and how often they click after seeing Editor's Picks. This helps explain the overall results but doesn't determine whether we ship. The page will report each block when it first comes into view. The framework already has a came-into-view signal and a way to report named events. I'll confirm in the build that they work together.
